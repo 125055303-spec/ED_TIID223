@@ -2,64 +2,106 @@ class Nodo:
     def __init__(self, numero):
         # Valor que tendrá el nodo
         self.numero = numero
-        self.next = None
+        self.siguiente = None
 
 
-class Listlink:
+class ListaEnlazada:
     def __init__(self):
-        self.head = None
+        self.cabeza = None
 
-    def insertLeft(self, num):
+    def insertarIzquierda(self, num):
         # Se define el nuevo nodo
-        newnodo = Nodo(num)
+        nuevoNodo = Nodo(num)
 
         # Si la lista está vacía, será el primer nodo
-        if self.head is None:
-            self.head = newnodo
+        if self.cabeza is None:
+            self.cabeza = nuevoNodo
             return
 
         # El nuevo nodo apunta al primer nodo actual
-        newnodo.next = self.head
+        nuevoNodo.siguiente = self.cabeza
 
         # El nuevo nodo se convierte en la cabeza
-        self.head = newnodo
+        self.cabeza = nuevoNodo
 
-    def insertRight(self, num):
+    def insertarDerecha(self, num):
         # Se define el nuevo nodo
-        newNodo = Nodo(num)
+        nuevoNodo = Nodo(num)
 
         # Si la lista está vacía
-        if self.head is None:
-            self.head = newNodo
+        if self.cabeza is None:
+            self.cabeza = nuevoNodo
             return
 
         # Referencia al primer nodo
-        actual = self.head
+        actual = self.cabeza
 
         # Recorrer hasta el último nodo
-        while actual.next is not None:
-            actual = actual.next
+        while actual.siguiente is not None:
+            actual = actual.siguiente
 
         # Enlazar el último nodo con el nuevo
-        actual.next = newNodo
+        actual.siguiente = nuevoNodo
 
-    def printList(self):
+    def eliminarIzquierda(self):
+        # Si la lista está vacía, no hay nada que eliminar
+        if self.cabeza is None:
+            print("La lista está vacía")
+            return
+
+        # La cabeza pasa a ser el segundo nodo
+        self.cabeza = self.cabeza.siguiente
+
+    def eliminarDerecha(self):
+        # Si la lista está vacía, no hay nada que eliminar
+        if self.cabeza is None:
+            print("La lista está vacía")
+            return
+
+        # Si solo hay un nodo, la lista queda vacía
+        if self.cabeza.siguiente is None:
+            self.cabeza = None
+            return
+
+        # Recorrer hasta el penúltimo nodo
+        actual = self.cabeza
+        while actual.siguiente.siguiente is not None:
+            actual = actual.siguiente
+
+        # Desenlazar el último nodo
+        actual.siguiente = None
+
+    def imprimirLista(self):
         # Referencia temporal
-        actual = self.head
+        actual = self.cabeza
 
         # Recorrer e imprimir la lista
         while actual is not None:
             print(actual.numero, "→", end=" ")
-            actual = actual.next
+            actual = actual.siguiente
 
         print("None")
 
 
 # Crear la lista enlazada
-My_list = Listlink()
+miLista = ListaEnlazada()
 
-My_list.insertRight(2)
-My_list.insertRight(3)
-My_list.insertRight(4)
+miLista.insertarDerecha(2)
+miLista.insertarDerecha(3)
+miLista.insertarDerecha(4)
+miLista.insertarDerecha(8)
 
-My_list.printList()
+#Imprimir lista original
+
+print("Lista original:")
+miLista.imprimirLista()        
+
+#Eliminar por la izquierda
+miLista.eliminarIzquierda()
+print("Después de eliminar al inicio:")
+miLista.imprimirLista()     
+
+#Eliminar por la derecha
+miLista.eliminarDerecha()
+print("Después de eliminar al final:")
+miLista.imprimirLista()       
